@@ -18,6 +18,18 @@
 > `src/pages/about.astro` and re-add those three entries. Nav descriptions below that list
 > About are pre-takedown.
 
+> **⛔ MICRO COURSE TAKEN DOWN 2026-12-11 (Bryan's call; nothing deleted).**
+> `/teaching/microeconomics/` and all 22 lesson pages, figures, lecture recaps, and slide
+> PDFs no longer build or deploy. Parked in `archive/micro-course/`: `pages/` (the course
+> home + `[topic].astro`), `content/microeconomics/` (was `src/content/courses/microeconomics/`),
+> `public-teaching/microeconomics/` (was `public/teaching/microeconomics/`), and
+> `downloads/microeconomics/` (was `public/downloads/microeconomics/`). The course card was
+> removed from `src/data/teaching.json` and the micro sections from `SECTIONS` in
+> `scripts/build-markdown.mjs`. The `courses` collection stays defined (build warns "No files
+> found" — expected). Price Theory is unaffected. To restore: `git mv` the four pieces back
+> and re-add the card + llms.txt sections. Do NOT run `npm run import:topic` or the source
+> repo's `publish_recaps.py` while taken down (they would recreate live files).
+
 ## What this is
 
 An umbrella website built with **Astro + Starlight** and deployed to **GitHub

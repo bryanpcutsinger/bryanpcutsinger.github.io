@@ -152,9 +152,7 @@ const SECTIONS = [
   ['Speaking', (u) => u.startsWith('/speaking/')],
   ['AI workshops and consulting', (u) => u === '/ai/'],
   ['Getting Started with Claude Code (guide for economists)', (u) => u.startsWith('/ai/guide/')],
-  ['Teaching', (u) => ['/teaching/', '/teaching/microeconomics/'].includes(u)],
-  ['Micro-Economic Principles: lessons', (u) => u.startsWith('/teaching/microeconomics/') && !u.includes('/recaps/')],
-  ['Micro-Economic Principles: lecture recaps', (u) => u.includes('/recaps/')],
+  ['Teaching', (u) => u === '/teaching/'],
   ['Price Theory problem bank', (u) => u.startsWith('/teaching/price-theory')],
   ['Other', () => true],
 ];

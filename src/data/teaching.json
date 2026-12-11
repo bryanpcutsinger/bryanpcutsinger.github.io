@@ -2,13 +2,6 @@
   "_note": "Course list shown on /teaching/. Each course renders as a card and links to its course page.",
   "courses": [
     {
-      "title": "Micro-Economic Principles",
-      "description": "The economic way of thinking — how prices, property rights, and incentives coordinate a world of scarcity, and why policies so often produce results their authors never intended.",
-      "audience": "Undergraduate",
-      "format": "Course",
-      "href": "/teaching/microeconomics/"
-    },
-    {
       "title": "Price Theory",
       "description": "A browsable archive of classic Chicago- and Columbia-style price theory exam and problem-set questions, organized by topic with full source attribution.",
       "audience": "Graduate · Advanced undergraduate",
