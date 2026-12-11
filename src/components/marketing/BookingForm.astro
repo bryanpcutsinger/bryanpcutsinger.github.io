@@ -12,6 +12,7 @@ const formAction = hasWeb3Forms ? 'https://api.web3forms.com/submit' : undefined
 const submitLabel = hasWeb3Forms ? 'Send inquiry' : 'Form temporarily unavailable';
 
 ---
+{hasWeb3Forms ? (
 <form
   class="booking-form"
   action={formAction}
@@ -58,6 +59,13 @@ const submitLabel = hasWeb3Forms ? 'Send inquiry' : 'Form temporarily unavailabl
 
   <p class="booking-form__status" data-form-status role="status" aria-live="polite" hidden></p>
 </form>
+) : (
+  <p class="booking-fallback">
+    The inquiry form isn't switched on yet. Until it is, the quickest way to
+    reach me is a message on
+    <a href="https://www.linkedin.com/in/bryan-cutsinger-2654613a2/">LinkedIn</a>.
+  </p>
+)}
 
 <script>
   const form = document.querySelector('[data-booking-form]') as HTMLFormElement | null;
@@ -113,6 +121,10 @@ const submitLabel = hasWeb3Forms ? 'Send inquiry' : 'Form temporarily unavailabl
 </script>
 
 <style>
+  .booking-fallback {
+    font-size: var(--fs-lead);
+    margin: 0;
+  }
   .booking-form {
     background: var(--surface-raised);
     border: 1px solid var(--hairline);
@@ -175,10 +187,9 @@ const submitLabel = hasWeb3Forms ? 'Send inquiry' : 'Form temporarily unavailabl
   }
   .booking-form__submit {
     font-family: var(--font-label);
-    font-weight: 650;
-    font-size: 0.84rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0;
     padding: 0.85rem 1.5rem;
     border-radius: var(--radius);
     background: var(--action);

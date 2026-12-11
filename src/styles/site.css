@@ -26,7 +26,7 @@
   --field: #242932;           /* dark sections: header, hero, booking, footer */
   --field-edge: #191d24;      /* the field's edge border */
   --text: #24262a;
-  --text-muted: #635f58;      /* AA 5.1:1 on ground */
+  --text-muted: #4d4943;      /* darker for readability on ground */
   --on-field: #ece9e2;
   --on-field-muted: #a7a49c;
   --structure: #b7c0b6;       /* rules, dividers — structural weight only */
@@ -131,11 +131,11 @@ ul, ol { margin: 0 0 var(--sp-4); padding-left: 1.2rem; }
    with a double structural rule instead; see .head in page styles). */
 .label {
   font-family: var(--font-label);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--data);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
   font-feature-settings: 'tnum' 1;
 }
 .label--accent { color: var(--action); } /* action-voiced label (links, years) */

@@ -3,7 +3,6 @@ import MarketingLayout from '../layouts/MarketingLayout.astro';
 import PageHead from '../components/marketing/PageHead.astro';
 import Section from '../components/marketing/Section.astro';
 import DatedList from '../components/marketing/DatedList.astro';
-import CloseBand from '../components/marketing/CloseBand.astro';
 import writingData from '../data/writing.json';
 
 // Map the forgiving JSON into DatedList items. A row links only when it has a real
@@ -26,20 +25,17 @@ const press = toItems(writingData.press ?? []);
   description="Public writing by Bryan Cutsinger — essays and commentary on money, inflation, and public policy in National Review, The Hill, The Washington Examiner, and RealClearEducation, plus interviews and appearances."
 >
   <PageHead
-    edition="Essays & press"
-    headline="Economics, argued in public."
+    headline="Writing"
     lede="I write for general audiences about money, inflation, and the incentives behind public policy — translating research into the debates people are actually having."
   />
 
   <!-- Commentary / essays (auto-updating from author RSS feeds) -->
   <Section variant="surface">
-    <div class="head">
-      <h2>Essays & columns.</h2>
-      <p class="lede">
+    <h2 class="head">Essays and columns</h2>
+    <p class="sub">
         My columns and commentary, newest first — my Price Theory column at
         EconLib, my work for AIER's The Daily Economy, and op-eds elsewhere.
       </p>
-    </div>
     <DatedList items={essays} />
   </Section>
 
@@ -47,28 +43,16 @@ const press = toItems(writingData.press ?? []);
   {
     press.length > 0 && (
       <Section variant="sunk">
-        <div class="head">
-          <h2>Interviews & media.</h2>
-          <p class="lede">Interviews, podcasts, and mentions.</p>
-        </div>
+        <h2 class="head">Interviews and media</h2>
+        <p class="sub">Interviews, podcasts, and mentions.</p>
         <DatedList items={press} />
       </Section>
     )
   }
 
-  <CloseBand
-    heading="Writing on deadline, or need a source?"
-    subtext="I'm glad to write, comment, or point you to the research on money, inflation, and monetary policy. The fastest way to reach me is email."
-    cta={{ label: 'Get in touch', href: '/contact/' }}
-  />
 </MarketingLayout>
 
 <style>
-  .head {
-    border-top: 3px double var(--structure);
-    padding-top: var(--sp-6);
-    margin-bottom: var(--sp-8);
-  }
-  .head h2 { max-width: 22ch; margin-bottom: var(--sp-2); }
-  .head .lede { margin-top: var(--sp-3); }
+  .head { font-size: var(--fs-h2); margin-bottom: var(--sp-4); }
+  .sub { color: var(--text-muted); margin: 0 0 var(--sp-6); }
 </style>

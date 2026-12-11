@@ -3,8 +3,6 @@ import MarketingLayout from '../layouts/MarketingLayout.astro';
 import PageHead from '../components/marketing/PageHead.astro';
 import Section from '../components/marketing/Section.astro';
 import CitationList from '../components/marketing/CitationList.astro';
-import DownloadCard from '../components/marketing/DownloadCard.astro';
-import CloseBand from '../components/marketing/CloseBand.astro';
 import pubs from '../data/publications.json';
 import paperLinks from '../data/paper-links.json';
 
@@ -51,7 +49,6 @@ const workingPapers = toEntries(pubs.workingPapers ?? []);
 // data-driven (not hardcoded) so the conditionally-rendered Book chapters / Books
 // sections can be empty as publications.json changes without breaking the rhythm.
 const sectionOrder = [
-  'cv',
   'articles',
   ...(bookChapters.length > 0 ? ['chapters'] : []),
   ...(worksInPress.length > 0 ? ['books'] : []),
@@ -65,29 +62,15 @@ const variantOf = (key: string) =>
   description="Research by Bryan Cutsinger in monetary theory, economic history, and public choice — peer-reviewed articles, working papers, and current projects."
 >
   <PageHead
-    headline="Money, institutions, and the incentives behind policy."
+    headline="Research"
     lede="My research sits at the intersection of monetary economics and economic history, with a recurring focus on seigniorage — the revenue governments raise by creating money — and the public-choice incentives that shape monetary institutions. My current work takes up the credibility of redeemable paper money, whether deflation's effects depend on its source, and the political economy of central banking, alongside a book with Alexander Salter on money and fiscal policy under contract for 2027."
   >
-    <Fragment slot="headline">
-      Money, institutions, and the <em>incentives</em> behind policy.
-    </Fragment>
+    <p class="cv-link"><a href="/downloads/cutsinger-cv.pdf">Curriculum vitae (PDF)</a></p>
   </PageHead>
-
-  <!-- CV (promoted from the bottom of the page) -->
-  <Section variant={variantOf('cv')}>
-    <DownloadCard
-      title="Curriculum vitae"
-      description="The full record — publications, teaching, presentations, service, and appointments — on a single PDF."
-      fileUrl="/downloads/cutsinger-cv.pdf"
-      downloadLabel="Download my CV (PDF)"
-    />
-  </Section>
 
   <!-- Peer-reviewed articles -->
   <Section variant={variantOf('articles')}>
-    <div class="head">
-      <h2>Peer-reviewed articles.</h2>
-    </div>
+    <h2 class="head">Peer-reviewed articles</h2>
     <CitationList entries={articles} />
   </Section>
 
@@ -95,9 +78,7 @@ const variantOf = (key: string) =>
   {
     bookChapters.length > 0 && (
       <Section variant={variantOf('chapters')}>
-        <div class="head">
-              <h2>Book chapters.</h2>
-        </div>
+        <h2 class="head">Book chapters</h2>
         <CitationList entries={bookChapters} />
       </Section>
     )
@@ -107,9 +88,7 @@ const variantOf = (key: string) =>
   {
     worksInPress.length > 0 && (
       <Section variant={variantOf('books')}>
-        <div class="head">
-              <h2>Books.</h2>
-        </div>
+        <h2 class="head">Books</h2>
         <CitationList entries={worksInPress} />
       </Section>
     )
@@ -117,26 +96,15 @@ const variantOf = (key: string) =>
 
   <!-- Working papers -->
   <Section variant={variantOf('working')}>
-    <div class="head">
-      <h2>Working papers.</h2>
-      <p class="lede">Current projects — drafts available on request.</p>
-    </div>
+    <h2 class="head">Working papers</h2>
+    <p class="sub">Current projects — drafts available on request.</p>
     <CitationList entries={workingPapers} />
   </Section>
 
-  <CloseBand
-    heading="Working on a related question?"
-    subtext="I'm glad to hear from students, coauthors, and journalists about monetary policy, economic history, and the political economy of money."
-    cta={{ label: 'Get in touch', href: '/contact/' }}
-  />
 </MarketingLayout>
 
 <style>
-  .head {
-    border-top: 3px double var(--structure);
-    padding-top: var(--sp-6);
-    margin-bottom: var(--sp-8);
-  }
-  .head h2 { max-width: 22ch; margin-bottom: var(--sp-2); }
-  .head .lede { margin-top: var(--sp-3); }
+  .head { font-size: var(--fs-h2); margin-bottom: var(--sp-4); }
+  .sub { color: var(--text-muted); margin: 0 0 var(--sp-6); }
+  .cv-link { margin: var(--sp-6) 0 0; font-family: var(--font-label); }
 </style>

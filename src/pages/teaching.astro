@@ -1,11 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import Hero from '../components/marketing/Hero.astro';
+import PageHead from '../components/marketing/PageHead.astro';
 import Section from '../components/marketing/Section.astro';
-import SectionHeading from '../components/marketing/SectionHeading.astro';
 import TopicGrid from '../components/marketing/TopicGrid.astro';
-import CTABand from '../components/marketing/CTABand.astro';
 
 import teachingData from '../data/teaching.json';
 import lecturingCharleston from '../assets/lecturing-charleston.jpg';
@@ -16,11 +14,17 @@ const courses = teachingData.courses;
   title="Teaching — Bryan Cutsinger"
   description="Courses Bryan Cutsinger teaches, with syllabi, slides, and other materials for students and instructors."
 >
-  <Hero
-    eyebrow="Teaching"
-    headline="Economics, taught to be understood."
-    subhead="Courses I teach, with the materials I use — syllabi, slides, and problem sets you're welcome to use or adapt. More courses will be added over time."
+  <PageHead
+    headline="Teaching"
+    lede="Materials from the courses I teach, which you're welcome to use or adapt."
   />
+
+
+  <Section variant="surface">
+    <h2 class="head">Courses</h2>
+    <TopicGrid topics={courses} columns={2} />
+  </Section>
+
 
   <Section variant="sunk">
     <figure class="teach-photo">
@@ -34,33 +38,16 @@ const courses = teachingData.courses;
       <figcaption>Lecturing at Adam Smith Week, College of Charleston.</figcaption>
     </figure>
   </Section>
-
-  <Section variant="surface">
-    <SectionHeading
-      eyebrow="Courses"
-      heading="What I teach."
-      lede="Select a course to see its overview and materials."
-    />
-    <TopicGrid topics={courses} columns={2} />
-  </Section>
-
-  <CTABand
-    heading="Questions about a course or its materials?"
-    cta={{ label: 'Get in touch', href: '/contact/' }}
-  />
 </MarketingLayout>
 
 <style>
+  .head { font-size: var(--fs-h2); margin-bottom: var(--sp-6); }
   .teach-photo { margin: 0; }
   .teach-photo img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-lg);
-    /* A firm edge + soft lift so the photo's bright top doesn't bleed into the
-       page background and read as misplaced. */
-    border: 1px solid var(--rule-strong);
-    box-shadow: var(--shadow-hover);
+    border-radius: var(--radius);
   }
   .teach-photo figcaption {
     margin-top: var(--sp-3);
